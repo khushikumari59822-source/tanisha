@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanisha Ke Liye</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:radial-gradient(circle at 80% 15%,#5a2b67,#160816 60%);color:white;text-align:center;min-height:100vh;padding:20px;box-sizing:border-box;overflow-x:hidden}
+.moon{font-size:70px;text-align:right}
+h1{font-size:36px;color:#ffd700}
+button{background:#ffd700;color:#111;padding:14px 28px;border:none;border-radius:30px;font-size:19px;font-weight:bold}
+.hide{display:none}
+.balloon{position:fixed;bottom:-80px;font-size:45px;animation:up 7s linear infinite;z-index:5}
+@keyframes up{to{transform:translateY(-115vh)}}
+.line{font-size:22px;color:#ffb6d9;line-height:1.8;font-style:italic}
+.star{font-size:110px;cursor:pointer}
+.card{background:#fff8e7;color:#333;border-radius:20px;padding:30px 22px;line-height:2;font-size:21px;border:4px solid #ffd700;min-height:180px}
+.card b{color:#d63384}
+</style>
+</head>
+<body>
+
+<div class="balloon" style="left:5%">🎈</div>
+<div class="balloon" style="left:45%;animation-delay:2s">🎈</div>
+<div class="balloon" style="left:85%;animation-delay:1s">🎈</div>
+
+<div class="moon">🌙</div>
+<p>✨ ⭐ ✨ ⭐ ✨ ⭐ ✨</p>
+
+<div id="s1">
+<h1>Tanisha<br>Ke Liye</h1>
+<p class="line">Meri pyaari dost,<br>ye taare tumhare liye kuch kehna chahte hain... 💖</p>
+<p style="font-size:24px;line-height:1.7">Dear <b style="color:#ffd700">Tanisha</b><br>Meri Best Friend 👭</p>
+<button onclick="start()">Tap to Start ✨</button>
+</div>
+
+<div id="s2" class="hide">
+<p class="line">Taare pe tap karo Tanisha,<br>har baar ek nayi shayari aayegi ⭐</p>
+<div class="star" onclick="next()">⭐</div>
+<div class="card" id="box">Tap karo taare pe 👆<br>Shayari yahan aayegi 🌸</div>
+<p id="count" style="color:#ffd700;font-size:19px"></p>
+<br>
+<button onclick="last()">💌 Last me letter dekho</button>
+</div>
+
+<div id="s3" class="hide">
+<div class="card" style="text-align:left;font-size:18px">
+<h2 style="color:#d63384;text-align:center">💖 Meri Pyaari Dost Tanisha 💖</h2>
+<p style="text-align:center;font-size:30px">🎈 🌸 🎈 🌸 🎈</p>
+<p><b>Dear Tanisha,</b></p>
+<p>Ye chhoti si website maine <b>Khushi</b> ne sirf tumhare liye banayi hai, kyunki tum meri sabse pyaari dost ho.</p>
+<p>Jab tum hasti ho to bahut achha lagta hai. Tum hamesha aise hi muskurati raho, aur humari dosti hamesha aise hi bani rahe.</p>
+<p>Chahe hum kitna bhi lad lein, tum meri dost thi, ho, aur hamesha rahogi.</p>
+<p style="text-align:center;color:#d63384">💖 Love You Meri Dost 💖</p>
+<p style="text-align:center;font-size:42px;color:#ff8c00;font-weight:bold;margin:5px">Khushi</p>
+</div>
+</div>
+
+<script>
+let shayari=[
+"Dost wo nahi jo duniya me sabse achha ho,<br>Dost wo hai jo meri duniya me sabse khaas ho,<br>Tanisha tum wahi dost ho meri,<br>Jo har khushi me mere paas ho 💖",
+"Chaand ko dekh ke taare sharmayein,<br>Tumhari muskaan dekh ke phool muskurayein,<br>Tanisha tum hamesha aise hi hasti raho,<br>Khushiyan tumhare kadmo me aayein 🌸",
+"Dosti me na koi din hota hai,<br>Na koi tyohar hota hai,<br>Bas ek pyaari si dost hoti hai,<br>Jiska naam Tanisha hota hai 👭",
+"Udaas ho to mujhe yaad kar lena,<br>Khush ho to mujhe bula lena,<br>Tanisha main hamesha tumhare saath hu,<br>Bas ek awaaz de dena 🌙",
+"Bhagwan kare humari dosti kabhi na toote,<br>Chahe duniya idhar ki udhar ho jaye,<br>Tanisha tum meri best friend thi aur rahogi,<br>Ye saath kabhi khatam na ho jaye 🙏",
+"Taaron me akela chaand jagmagata hai,<br>Mushkilon me akela dost kaam aata hai,<br>Tanisha tum wo dost ho meri,<br>Jo har dukh me saath nibhata hai 💖",
+"Khushbu ki tarah meri saanson me rehna,<br>Lahu ban ke meri ragon me behna,<br>Tanisha humari dosti aisi ho,<br>Ki duniya dekhti reh jaye kehna 🌸",
+"Zindagi me kuch dost khaas ban jate hain,<br>Dil ke sabse paas ban jate hain,<br>Tanisha tum unhi me se ek ho,<br>Jo bina kahe har baat samajh jate hain 👭",
+"Har khushi me tumhara saath chahiye,<br>Har dukh me tumhara haath chahiye,<br>Tanisha dosti humari itni gehri ho,<br>Ki har janam me tum jaisi dost chahiye 🌙",
+"Phool khilte hain bahar ka nazara dene ke liye,<br>Chaand nikalta hai raat ko roshni dene ke liye,<br>Tanisha tum meri zindagi me aayi ho,<br>Meri har khushi ko dugna karne ke liye ✨"
+];
+let i=0;
+function music(){
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let notes=[784,880,1046];
+notes.forEach((n,j)=>{
+let o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=n;o.type='sine';g.gain.value=0.12;
+o.connect(g);g.connect(ctx.destination);
+o.start(ctx.currentTime+j*0.25);o.stop(ctx.currentTime+j*0.25+0.2);
+});
+}
+function start(){
+music();
+document.getElementById('s1').className='hide';
+document.getElementById('s2').className='';
+}
+function next(){
+music();
+document.getElementById('box').innerHTML=shayari[i];
+document.getElementById('count').innerText=(i+1)+" / "+shayari.length+" shayari";
+i++;if(i>=shayari.length)i=0;
+}
+function last(){
+music();
+document.getElementById('s2').className='hide';
+document.getElementById('s3').className='';
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
